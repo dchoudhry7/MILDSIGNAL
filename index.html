@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MildSignal — Custom AI Systems for Growing Businesses</title>
+  <meta name="description" content="We design, build and deploy custom AI agents, automations and software that take repetitive work off your team." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Apple devices use SF Pro (system font); everywhere else falls back to Inter. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="top">
+    <div class="nav__pill">
+      <a href="#top" class="brand" aria-label="Home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" /><path d="M6.5 17.5h4.2l2.8-6.5 4.6 11.5 2.9-7.2h4.5" /></svg>
+        <span class="brand__name">MildSignal</span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#build">What we build</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact" class="btn btn--accent btn--sm nav__mobile-cta">Book a free audit</a>
+      </nav>
+      <a href="#contact" class="btn btn--accent btn--sm nav__cta">Book a free audit</a>
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal"><span class="eyebrow__dot"></span>AI systems for growing businesses</p>
+          <h1 class="reveal">
+            We design, build &amp; deploy
+            <span class="hl">custom AI systems</span>
+            that run the work your team shouldn't.
+          </h1>
+          <p class="hero__sub reveal">
+            Agents, automations and software built around how your business actually works, so you can
+            grow without hiring for every new task. You own everything we build.
+          </p>
+          <div class="hero__actions reveal">
+            <a href="#contact" class="btn btn--accent">Book a free AI audit <span class="btn__arrow">→</span></a>
+            <a href="#services" class="btn btn--line">Explore services</a>
+          </div>
+          <ul class="hero__points reveal">
+            <li>Free 30-minute call</li>
+            <li>No deck, no jargon</li>
+            <li>Leave with a clear plan</li>
+          </ul>
+        </div>
+
+        <!-- Workflow canvas -->
+        <div class="flowcard reveal" aria-label="Example workflow: an AI agent handles a new customer request">
+          <div class="flowcard__head">
+            <span class="flowcard__dots"><i></i><i></i><i></i></span>
+            <span class="flowcard__title">workflow / new-request</span>
+            <span class="flowcard__status"><i></i>Running</span>
+          </div>
+
+          <div class="canvas">
+            <svg class="canvas__wires" viewBox="0 0 520 400" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="wire" x1="0" x2="1">
+                  <stop offset="0" stop-color="#c5f26b" stop-opacity=".15" />
+                  <stop offset="1" stop-color="#c5f26b" stop-opacity=".7" />
+                </linearGradient>
+              </defs>
+              <path id="w1" d="M150 200 C 185 200, 185 200, 215 200" />
+              <path id="w2" d="M335 200 C 352 200, 352 70, 370 70" />
+              <path id="w3" d="M335 200 C 352 200, 352 200, 370 200" />
+              <path id="w4" d="M335 200 C 352 200, 352 330, 370 330" />
+              <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#w1" /></animateMotion></circle>
+              <circle r="3.5"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#w2" /></animateMotion></circle>
+              <circle r="3.5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#w3" /></animateMotion></circle>
+              <circle r="3.5"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#w4" /></animateMotion></circle>
+            </svg>
+
+            <div class="node node--in" style="--x:2%;--y:50%">
+              <span class="node__k">Trigger</span>
+              <strong>New request</strong>
+              <span class="node__s">Email · Form · WhatsApp</span>
+            </div>
+
+            <div class="node node--agent" style="--x:41.3%;--y:50%">
+              <span class="node__pulse" aria-hidden="true"></span>
+              <span class="node__k">AI Agent</span>
+              <strong>Understands &amp; acts</strong>
+              <span class="node__s" id="agentStep">Reading request…</span>
+            </div>
+
+            <div class="node node--out" style="--x:71%;--y:17.5%">
+              <span class="node__k">CRM</span>
+              <strong>Lead created</strong>
+            </div>
+            <div class="node node--out" style="--x:71%;--y:50%">
+              <span class="node__k">Inbox</span>
+              <strong>Reply drafted</strong>
+            </div>
+            <div class="node node--out" style="--x:71%;--y:82.5%">
+              <span class="node__k">Calendar</span>
+              <strong>Call booked</strong>
+            </div>
+          </div>
+
+          <div class="flowcard__foot">
+            <span><b class="ok">●</b> Human approval: on</span>
+            <span><b class="ok">●</b> Audit log: recording</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capability ticker (not clients) -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>AI receptionists</span><span>Back-office agents</span><span>Instant lead response</span><span>Client portals</span><span>Invoice automation</span><span>Custom CRMs</span><span>Knowledge assistants</span><span>Onboarding flows</span><span>Ad split testing</span><span>Internal dashboards</span>
+          <span>AI receptionists</span><span>Back-office agents</span><span>Instant lead response</span><span>Client portals</span><span>Invoice automation</span><span>Custom CRMs</span><span>Knowledge assistants</span><span>Onboarding flows</span><span>Ad split testing</span><span>Internal dashboards</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><span class="eyebrow__num">01</span>Services</p>
+          <h2>Everything you need to put AI to work, <span class="muted">built end to end.</span></h2>
+        </div>
+
+        <div class="bento">
+          <!-- Agents (large) -->
+          <article class="card card--lg reveal">
+            <div class="card__top">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg>
+              </span>
+              <span class="card__tag">AI Agents</span>
+            </div>
+            <h3>AI agents &amp; assistants</h3>
+            <p>Digital teammates with one clear job each. They answer calls and chats, handle documents and admin, and answer questions from your own knowledge. Anything sensitive waits for a person to approve it.</p>
+            <ul class="ticks">
+              <li>AI receptionists for phone, chat &amp; WhatsApp</li>
+              <li>Back-office agents for documents &amp; admin</li>
+              <li>Company knowledge assistant with sources</li>
+              <li>Support copilots that draft &amp; route tickets</li>
+            </ul>
+            <div class="chatdemo" aria-hidden="true">
+              <div class="msg msg--in">Can I move my appointment to Friday?</div>
+              <div class="msg msg--out">Done. You're booked Friday 11:00. I've sent a confirmation to your email. <em>· AI receptionist</em></div>
+            </div>
+          </article>
+
+          <!-- Operations -->
+          <article class="card reveal">
+            <div class="card__top">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>
+              </span>
+              <span class="card__tag">Operations</span>
+            </div>
+            <h3>Operations &amp; back-office automation</h3>
+            <p>Quoting, invoicing, onboarding, payroll and inbox triage connected end to end. Data moves on its own instead of being copied by hand.</p>
+          </article>
+
+          <!-- Sales & growth -->
+          <article class="card reveal">
+            <div class="card__top">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg>
+              </span>
+              <span class="card__tag">Sales &amp; Growth</span>
+            </div>
+            <h3>Sales &amp; growth systems</h3>
+            <p>Reply to every enquiry in seconds, follow up until they answer, and book calls automatically. Then add AI-assisted ads, split testing and past-lead reactivation.</p>
+          </article>
+
+          <!-- Software -->
+          <article class="card card--wide reveal">
+            <div class="card__split">
+              <div>
+                <div class="card__top">
+                  <span class="card__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg>
+                  </span>
+                  <span class="card__tag">Software</span>
+                </div>
+                <h3>Custom software, portals &amp; CRMs</h3>
+                <p>AI has made custom software faster and cheaper to build than ever. We replace expensive tools that don't fit with internal dashboards, client portals and CRMs designed around your team's day. The code is yours.</p>
+              </div>
+              <div class="miniui" aria-hidden="true">
+                <div class="miniui__side"><i class="on"></i><i></i><i></i><i></i></div>
+                <div class="miniui__main">
+                  <div class="miniui__row"><b></b><b></b><b></b></div>
+                  <div class="miniui__chart">
+                    <i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:42%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:88%"></i><i style="--h:76%"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Audit -->
+          <article class="card card--accent reveal">
+            <div class="card__top">
+              <span class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+              </span>
+              <span class="card__tag">Start here</span>
+            </div>
+            <h3>AI audit &amp; strategy</h3>
+            <p>We look at what you run today, what it costs you, and which builds would pay off first.</p>
+            <a href="#contact" class="card__link">Book a free audit →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHAT WE BUILD ================= -->
+    <section class="section section--alt" id="build">
+      <div class="wrap">
+        <div class="sec-head sec-head--row reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num">02</span>What we can build</p>
+            <h2>If your team does it by hand,<br class="br-lg" /> <span class="muted">we can probably automate it.</span></h2>
+          </div>
+          <p class="sec-head__aside">Pick a department to see the kinds of systems we design and ship. Every build is custom and connects to the tools you already use.</p>
+        </div>
+
+        <div class="tabs reveal" role="tablist" aria-label="Departments">
+          <button role="tab" class="tab is-active" aria-selected="true" data-tab="sales">Sales</button>
+          <button role="tab" class="tab" aria-selected="false" data-tab="marketing">Marketing</button>
+          <button role="tab" class="tab" aria-selected="false" data-tab="ops">Operations</button>
+          <button role="tab" class="tab" aria-selected="false" data-tab="finance">Finance</button>
+          <button role="tab" class="tab" aria-selected="false" data-tab="support">Support</button>
+          <button role="tab" class="tab" aria-selected="false" data-tab="software">Software</button>
+        </div>
+
+        <div class="panels reveal">
+          <div class="panel is-active" role="tabpanel" data-panel="sales">
+            <div class="item"><h4>Instant lead response</h4><p>Every enquiry gets a personal reply in seconds, day or night.</p></div>
+            <div class="item"><h4>Follow-up that never forgets</h4><p>Sequences that keep going until the prospect replies or books.</p></div>
+            <div class="item"><h4>Automatic call booking</h4><p>Qualifies the lead, offers times and puts the call in your calendar.</p></div>
+            <div class="item"><h4>AI sales CRM</h4><p>A CRM that updates itself from emails, calls and forms.</p></div>
+            <div class="item"><h4>Past-lead reactivation</h4><p>Brings old leads back with timely, relevant outreach.</p></div>
+            <div class="item"><h4>Quotes in minutes</h4><p>Builds accurate quotes from your pricing rules and sends them.</p></div>
+          </div>
+          <div class="panel" role="tabpanel" data-panel="marketing" hidden>
+            <div class="item"><h4>AI ads &amp; creative</h4><p>Generates and refreshes ad variations from your brand guidelines.</p></div>
+            <div class="item"><h4>Automated split testing</h4><p>Runs tests continuously and moves budget to what's working.</p></div>
+            <div class="item"><h4>Video clipping &amp; editing</h4><p>Turns long videos into short clips ready to post.</p></div>
+            <div class="item"><h4>SEO &amp; AI-search content</h4><p>Keeps pages fresh so you show up in Google and AI answers.</p></div>
+            <div class="item"><h4>Review &amp; profile automation</h4><p>Requests reviews, replies to them and keeps listings up to date.</p></div>
+            <div class="item"><h4>Affiliate &amp; referral tracking</h4><p>Tracks partners, attributes sales and handles payouts.</p></div>
+          </div>
+          <div class="panel" role="tabpanel" data-panel="ops" hidden>
+            <div class="item"><h4>Inbox triage</h4><p>Sorts, labels, drafts replies and routes every email.</p></div>
+            <div class="item"><h4>Client onboarding</h4><p>Contracts, forms and kickoff steps handled without chasing.</p></div>
+            <div class="item"><h4>Dispatch &amp; scheduling</h4><p>Assigns jobs, staff and routes based on availability.</p></div>
+            <div class="item"><h4>Document processing</h4><p>Reads PDFs, forms and IDs, then files the data where it belongs.</p></div>
+            <div class="item"><h4>Fulfilment workflows</h4><p>Orders, stock and shipping kept in sync across systems.</p></div>
+            <div class="item"><h4>Compliance monitoring</h4><p>Flags missing documents, deadlines and risky changes early.</p></div>
+          </div>
+          <div class="panel" role="tabpanel" data-panel="finance" hidden>
+            <div class="item"><h4>Invoicing on autopilot</h4><p>Creates, sends and chases invoices the moment work is done.</p></div>
+            <div class="item"><h4>Reconciliation</h4><p>Matches payments to invoices and flags only the exceptions.</p></div>
+            <div class="item"><h4>Payroll &amp; contractor payments</h4><p>Collects hours, calculates pay and prepares runs for approval.</p></div>
+            <div class="item"><h4>Expense capture</h4><p>Receipts photographed, categorised and filed automatically.</p></div>
+            <div class="item"><h4>Weekly finance digest</h4><p>Your key numbers summarised and posted where your team works.</p></div>
+            <div class="item"><h4>Cash-flow alerts</h4><p>Warns you early when something looks off.</p></div>
+          </div>
+          <div class="panel" role="tabpanel" data-panel="support" hidden>
+            <div class="item"><h4>AI receptionist</h4><p>Answers calls and chats, books appointments and takes messages.</p></div>
+            <div class="item"><h4>Support copilot</h4><p>Drafts accurate answers with sources for your team to send.</p></div>
+            <div class="item"><h4>Ticket routing</h4><p>Sends every request to the right person with full context.</p></div>
+            <div class="item"><h4>WhatsApp &amp; website chat</h4><p>Helpful 24/7 replies on the channels your customers use.</p></div>
+            <div class="item"><h4>Knowledge base assistant</h4><p>Your SOPs and docs, searchable in plain language.</p></div>
+            <div class="item"><h4>Customer feedback loops</h4><p>Collects, tags and summarises feedback every week.</p></div>
+          </div>
+          <div class="panel" role="tabpanel" data-panel="software" hidden>
+            <div class="item"><h4>Client &amp; partner portals</h4><p>A branded place for clients to see status, files and invoices.</p></div>
+            <div class="item"><h4>Internal dashboards</h4><p>Live numbers from every system in one view.</p></div>
+            <div class="item"><h4>Custom CRMs</h4><p>Built around your pipeline, not a vendor's template.</p></div>
+            <div class="item"><h4>Legacy software replacement</h4><p>Swap costly tools that don't fit for software you own.</p></div>
+            <div class="item"><h4>Websites with lead capture</h4><p>Fast sites wired straight into your sales system.</p></div>
+            <div class="item"><h4>Integrations</h4><p>Connect the tools you already use so data flows both ways.</p></div>
+          </div>
+        </div>
+
+        <div class="stack reveal">
+          <span class="stack__label">Works with your stack</span>
+          <div class="stack__list">
+            <span>Gmail</span><span>Outlook</span><span>Slack</span><span>WhatsApp</span><span>HubSpot</span><span>Salesforce</span><span>Notion</span><span>Airtable</span><span>Google Sheets</span><span>QuickBooks</span><span>Xero</span><span>Stripe</span><span>Shopify</span><span>Calendly</span><span>+ any API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APPROACH ================= -->
+    <section class="section" id="approach">
+      <div class="wrap">
+        <div class="approach">
+          <div class="approach__lead reveal">
+            <p class="eyebrow"><span class="eyebrow__num">03</span>Our approach</p>
+            <h2>Scaling shouldn't mean <span class="hl">hiring more people.</span></h2>
+            <p>
+              Most businesses still pay for software that doesn't fit and hire more people to fill the gaps by hand.
+              We start with how your team really works, take the repetitive work off their plate, and give them
+              AI tools they'll actually use.
+            </p>
+          </div>
+
+          <div class="principles">
+            <div class="principle reveal">
+              <span class="principle__n">A</span>
+              <div><h4>You own it</h4><p>Code, data, prompts and accounts belong to your business. No lock-in, no per-seat fees.</p></div>
+            </div>
+            <div class="principle reveal">
+              <span class="principle__n">B</span>
+              <div><h4>Built around your team's day</h4><p>We map real workflows first, so what we ship fits how people already work.</p></div>
+            </div>
+            <div class="principle reveal">
+              <span class="principle__n">C</span>
+              <div><h4>One connected operation</h4><p>Sales, marketing and back office talking to each other instead of scattered logins and spreadsheets.</p></div>
+            </div>
+            <div class="principle reveal">
+              <span class="principle__n">D</span>
+              <div><h4>Safe by design</h4><p>Role-based access, audit logs, human approval for anything sensitive, and data that never trains public models.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Process -->
+        <div class="steps reveal" id="steps">
+          <div class="steps__line" aria-hidden="true"><span></span></div>
+          <div class="step">
+            <span class="step__dot"></span>
+            <span class="step__k">Step 01</span>
+            <h4>Diagnose</h4>
+            <p>A free audit of your workflows and tools to find where time and money leak.</p>
+          </div>
+          <div class="step">
+            <span class="step__dot"></span>
+            <span class="step__k">Step 02</span>
+            <h4>Design</h4>
+            <p>A clear blueprint of the one or two systems that would make the biggest difference, with costs and timelines.</p>
+          </div>
+          <div class="step">
+            <span class="step__dot"></span>
+            <span class="step__k">Step 03</span>
+            <h4>Build &amp; deploy</h4>
+            <p>Weekly demos on your real data, then a careful rollout and team training.</p>
+          </div>
+          <div class="step">
+            <span class="step__dot"></span>
+            <span class="step__k">Step 04</span>
+            <h4>Improve</h4>
+            <p>We monitor, tune and add the next system once the first one pays off.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="wrap contact__grid">
+        <div class="contact__copy reveal">
+          <p class="eyebrow"><span class="eyebrow__num">04</span>Contact</p>
+          <h2>Let's find what's <span class="hl">worth building.</span></h2>
+          <p>
+            Tell us a little about your business. On a free 30-minute call we'll look at what you run today and
+            map out what we'd automate first. You'll leave with a plan, whether or not we work together.
+          </p>
+          <ul class="contact__list">
+            <li><span>Email</span><a href="mailto:hello@mildsignal.com">hello@mildsignal.com</a></li>
+            <li><span>Response</span>Within one business day</li>
+            <li><span>Availability</span>We take on a limited number of new builds each month</li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="contactForm" novalidate>
+          <div class="form__row">
+            <label>Name<input name="name" type="text" placeholder="Jane Doe" required /></label>
+            <label>Work email<input name="email" type="email" placeholder="jane@company.com" required /></label>
+          </div>
+          <label>Company or website<input name="company" type="text" placeholder="company.com" /></label>
+
+          <fieldset class="chips">
+            <legend>What should we look at first?</legend>
+            <label><input type="checkbox" name="area" value="Sales" /><span>Sales</span></label>
+            <label><input type="checkbox" name="area" value="Marketing" /><span>Marketing</span></label>
+            <label><input type="checkbox" name="area" value="Operations" /><span>Operations</span></label>
+            <label><input type="checkbox" name="area" value="Finance" /><span>Finance</span></label>
+            <label><input type="checkbox" name="area" value="Support" /><span>Support</span></label>
+            <label><input type="checkbox" name="area" value="Custom software" /><span>Custom software</span></label>
+          </fieldset>
+
+          <label>What takes up most of your team's time?<textarea name="message" rows="4" placeholder="e.g. answering the same customer questions, building weekly reports, chasing invoices…"></textarea></label>
+
+          <button type="submit" class="btn btn--accent btn--full">Book my free audit <span class="btn__arrow">→</span></button>
+          <p class="form__note">No spam. We'll only use this to reply to you.</p>
+          <p class="form__ok" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="brand">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" /><path d="M6.5 17.5h4.2l2.8-6.5 4.6 11.5 2.9-7.2h4.5" /></svg>
+          <span class="brand__name">MildSignal</span>
+        </a>
+        <p>Custom AI agents, automations and software for growing businesses.</p>
+      </div>
+      <div class="footer__col">
+        <h5>Services</h5>
+        <a href="#services">AI agents &amp; assistants</a>
+        <a href="#services">Operations automation</a>
+        <a href="#services">Sales &amp; growth systems</a>
+        <a href="#services">Custom software</a>
+        <a href="#services">AI audit &amp; strategy</a>
+      </div>
+      <div class="footer__col">
+        <h5>Company</h5>
+        <a href="#build">What we build</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer__col">
+        <h5>Get in touch</h5>
+        <a href="mailto:hello@mildsignal.com">hello@mildsignal.com</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+      </div>
+    </div>
+    <div class="wrap footer__bottom">
+      <span>© <span id="year"></span> MildSignal. All rights reserved.</span>
+      <div><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
