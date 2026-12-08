@@ -166,7 +166,7 @@ img { display: block; max-width: 100%; height: auto; }
   pointer-events: none;
   animation: drift var(--d, 7s) ease-in-out infinite alternate;
 }
-.cur svg { width: 20px; height: 20px; flex-shrink: 0; fill: var(--c); filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+.cur svg { width: 20px; height: 20px; flex-shrink: 0; transform-origin: 15% 10%; fill: var(--c); filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
 .cur span {
   margin: 16px 0 0 -3px;
   font-size: 14px; font-weight: 500; white-space: nowrap;
@@ -179,6 +179,23 @@ img { display: block; max-width: 100%; height: auto; }
 .cur--2 { top: 278px; left: 3%;   --d: 8s; }
 .cur--3 { top: 470px; left: 9%;   --d: 7.2s; }
 .cur--4 { top: 372px; right: 6%;  --d: 5.8s; }
+
+/* intro: cursors fly in, one selects "human" and flips the owner (driven by script.js) */
+.hero { overflow-x: clip; }
+.sel { transition: border-color .3s ease; }
+.sel__h { transition: opacity .3s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
+.toolbar { transition: opacity .35s ease, translate .35s cubic-bezier(.2,.8,.2,1); }
+/* the box the cursor drags out from the top-left corner to the bottom-right */
+.sel__marquee {
+  position: absolute; top: -1.5px; left: -1.5px; width: 0; height: 0;
+  border: 1.5px solid rgba(var(--accent-rgb), .9);
+  background: rgba(var(--accent-rgb), .1);
+  opacity: 0; pointer-events: none;
+}
+.intro .cur { opacity: 0; }
+.intro .sel:not(.is-on) { border-color: transparent; }
+.intro .sel:not(.is-on) .sel__h { opacity: 0; transform: scale(.3); }
+.intro .sel:not(.is-on) .toolbar { opacity: 0; translate: 0 8px; }
 
 .hero__sub { margin: 52px auto 0; max-width: 50ch; text-wrap: balance; font-size: 20px; line-height: 1.55; color: var(--muted); }
 .hero__inner > .btn { margin-top: 38px; }
