@@ -41,27 +41,52 @@
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-  /* ---------- Contact form (front-end only; connect a form service later) ---------- */
+  /* ---------- Contact form: sends to Web3Forms, which emails the submission ---------- */
   const form = document.getElementById("contactForm");
   const status = form.querySelector(".form__status");
-  form.addEventListener("submit", (e) => {
+  const button = form.querySelector("button[type=submit]");
+  const showError = (msg) => {
+    status.style.color = "#f08a7a";
+    status.textContent = msg;
+  };
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const { name, email } = form.elements;
-    let ok = true;
-    [name, email].forEach((field) => {
-      const bad = !field.value.trim() ||
-        (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value));
-      field.classList.toggle("invalid", bad);
-      if (bad) ok = false;
-    });
-    if (!ok) {
-      status.style.color = "#f08a7a";
-      status.textContent = "Please add your name and a valid work email.";
-      return;
-    }
+    const { name, phone, email } = form.elements;
+    // Indian mobile: accept "98765 43210", "+91 98765-43210", "098765..." and keep the 10 digits
+    const digits = phone.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+    const checks = [
+      [name, name.value.trim() !== "", "Please add your name."],
+      [phone, /^[6-9]\d{9}$/.test(digits), "Please add a valid 10-digit mobile number."],
+      [email, !email.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()), "That email doesn't look right."],
+    ];
+    checks.forEach(([field, ok]) => field.classList.toggle("invalid", !ok));
+    const failed = checks.find(([, ok]) => !ok);
+    if (failed) return showError(failed[2]);
+
+    const body = new FormData(form);
+    body.set("phone", `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`);
+    if (!email.value.trim()) body.delete("email");
+
+    const firstName = name.value.trim().split(" ")[0];
+    button.disabled = true;
     status.style.color = "";
-    status.textContent = `Thanks, ${name.value.trim().split(" ")[0]}. We'll reply within a day.`;
-    form.reset();
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
+      status.textContent = `Thanks, ${firstName}. We'll call or WhatsApp you within a day.`;
+      form.reset();
+    } catch (err) {
+      console.error("Contact form failed:", err);
+      showError("Sorry, that didn't send. Please check your connection and try again.");
+    } finally {
+      button.disabled = false;
+    }
   });
 
   /* ---------- Footer year ---------- */
